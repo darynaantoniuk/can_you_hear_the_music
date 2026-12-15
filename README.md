@@ -1,4 +1,4 @@
-# Can you hear the music? — EEG slowing in Alzheimer's disease and frontotemporal dementia
+# Can you hear the music? EEG slowing in Alzheimer's disease and frontotemporal dementia
 
 Course project, Signal Processing (UCU). Resting-state, eyes-closed EEG of 36 AD, 23 FTD and 29 healthy
 controls (OpenNeuro ds004504, Miltiadous et al., 2023, Data 8(6):95).
