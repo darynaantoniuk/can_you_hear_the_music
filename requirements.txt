@@ -1,0 +1,16 @@
+# Tested with Python 3.12.5
+mne==1.13.2
+numpy==2.5.5
+scipy==1.18.1
+pandas==3.1.2
+matplotlib==3.11.2
+seaborn==0.13.2
+specparam==2.0.0rc7
+antropy==0.2.3
+statsmodels==0.15.0
+pingouin==0.7.0
+soundfile==0.14.0
+PyYAML==6.0.4
+tqdm==4.70.1
+openneuro-py==2026.9.1
+pyarrow==26.0.1

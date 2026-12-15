@@ -1,0 +1,4 @@
+group,participant_id,first_epoch,last_epoch,n_runs_joined,n_junctions,t_start_s,duration_s,eeg_alpha_peak_hz,A_audio_peak_hz,A_expected_hz,A_duration_s,B_audio_peak_hz,B_expected_hz,B_duration_s
+CN,sub-043,0,53,3,2,10,180.0,10.0,400.0,400.0,4.5,310.0,310.0,20.0
+FTD,sub-071,0,74,1,0,10,180.0,9.25,370.0,370.0,4.5,309.5,309.25,20.0
+AD,sub-012,2,63,7,6,18,180.0,8.25,330.0,330.0,4.5,308.25,308.25,20.0

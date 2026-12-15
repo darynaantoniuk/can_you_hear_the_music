@@ -1,0 +1,2 @@
+fir_taps,fir_duration_s,iir_order,example_participant,rms_diff_uv,rms_signal_uv,rms_diff_above1hz_pct,psd_1_40_mean_abs_diff_db,psd_1_40_max_abs_diff_db
+3301,6.602,4,sub-001,16.205661051381366,32.054155221400876,4.452786409518851,0.3231350661943071,2.738299496653693

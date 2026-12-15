@@ -1,0 +1,4 @@
+feature,pair,present_a,n_a,present_b,n_b,odds_ratio,p_fisher
+alpha_peak_present,AD vs CN,34,36,28,28,0.0,0.5
+alpha_peak_present,FTD vs CN,21,21,28,28,,1.0
+alpha_peak_present,AD vs FTD,34,36,21,21,0.0,0.5263157894736843

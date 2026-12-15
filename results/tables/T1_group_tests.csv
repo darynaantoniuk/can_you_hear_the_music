@@ -1,0 +1,7 @@
+variable,test,statistic,df,p,note
+age,Kruskal-Wallis,3.1739703278483433,2.0,0.20454134172136804,
+sex,chi-square,6.7766116941529235,2.0,0.03376583295496904,min expected count 11.5
+duration_raw_min,Kruskal-Wallis,8.525294249058991,2.0,0.014084968352791404,
+age,Mann-Whitney AD vs CN,455.5,,0.3829952682929384,
+age,Mann-Whitney FTD vs CN,234.5,,0.06899088686787949,
+age,Mann-Whitney AD vs FTD,475.5,,0.3423782862489707,

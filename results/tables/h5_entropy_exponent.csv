@@ -1,0 +1,26 @@
+feature,analysis,covariates,n,r,ci_lo,ci_hi,p
+spectral_entropy_mean,all participants: entropy vs exponent,,87,-0.6245716993511701,-0.74,-0.48,1.0155046174457482e-10
+spectral_entropy_mean,AD vs CN: entropy vs group (AD=1),,65,-0.016495991301351997,-0.26,0.23,0.8962315860126817
+spectral_entropy_mean,AD vs CN: entropy vs group (AD=1),exponent_mean,65,0.23426451053905217,-0.01,0.45,0.062434445423093884
+spectral_entropy_mean,patients: entropy vs MMSE,"group, age",58,0.2214887865145074,-0.04,0.46,0.10089426125341289
+spectral_entropy_mean,patients: entropy vs MMSE,"group, age, exponent_mean",58,0.202472327101033,-0.07,0.44,0.13821037533918262
+sample_entropy_mean,all participants: entropy vs exponent,,87,-0.7845556608587883,-0.85,-0.69,2.4833308164046595e-19
+sample_entropy_mean,AD vs CN: entropy vs group (AD=1),,65,-0.0280431852122984,-0.27,0.22,0.8245100172922889
+sample_entropy_mean,AD vs CN: entropy vs group (AD=1),exponent_mean,65,0.3513049887828538,0.12,0.55,0.004421930644068951
+sample_entropy_mean,patients: entropy vs MMSE,"group, age",58,0.16269216293701494,-0.1,0.41,0.23090978261359835
+sample_entropy_mean,patients: entropy vs MMSE,"group, age, exponent_mean",58,0.11929304524093297,-0.15,0.37,0.3856769269070713
+perm_entropy_o3_mean,all participants: entropy vs exponent,,87,-0.32722169570605814,-0.5,-0.13,0.001977329153316956
+perm_entropy_o3_mean,AD vs CN: entropy vs group (AD=1),,65,0.24908946865041515,0.01,0.46,0.045401353937753686
+perm_entropy_o3_mean,AD vs CN: entropy vs group (AD=1),exponent_mean,65,0.33022163842360946,0.09,0.53,0.007700850043037238
+perm_entropy_o3_mean,patients: entropy vs MMSE,"group, age",58,-0.012387824761471655,-0.27,0.25,0.9277988411145509
+perm_entropy_o3_mean,patients: entropy vs MMSE,"group, age, exponent_mean",58,-0.06647955671546149,-0.33,0.2,0.6296387177419542
+perm_entropy_o4_mean,all participants: entropy vs exponent,,87,-0.3101807975504847,-0.49,-0.11,0.0034577920405082334
+perm_entropy_o4_mean,AD vs CN: entropy vs group (AD=1),,65,0.2606366625613616,0.02,0.47,0.03599892868515661
+perm_entropy_o4_mean,AD vs CN: entropy vs group (AD=1),exponent_mean,65,0.3356506757412874,0.1,0.54,0.006699388423035729
+perm_entropy_o4_mean,patients: entropy vs MMSE,"group, age",58,-0.017959046587733153,-0.28,0.25,0.8954805792513566
+perm_entropy_o4_mean,patients: entropy vs MMSE,"group, age, exponent_mean",58,-0.06878827918009724,-0.33,0.2,0.6177640192238408
+perm_entropy_o5_mean,all participants: entropy vs exponent,,87,-0.2896223664066486,-0.47,-0.08,0.006509994745564897
+perm_entropy_o5_mean,AD vs CN: entropy vs group (AD=1),,65,0.27383345560244315,0.03,0.49,0.027296232910522297
+perm_entropy_o5_mean,AD vs CN: entropy vs group (AD=1),exponent_mean,65,0.34129399321815745,0.1,0.54,0.005781276704068295
+perm_entropy_o5_mean,patients: entropy vs MMSE,"group, age",58,-0.027284840903691238,-0.29,0.24,0.8417832756112227
+perm_entropy_o5_mean,patients: entropy vs MMSE,"group, age, exponent_mean",58,-0.07370488164241712,-0.33,0.2,0.5927997053796369

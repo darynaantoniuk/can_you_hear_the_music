@@ -1,0 +1,157 @@
+# All analysis parameters. No magic numbers in code: everything is read from here.
+seed: 42
+
+paths:
+  raw: data/raw/ds004504
+  interim: data/interim
+  tables: results/tables
+  figures: results/figures
+  audio: results/audio
+  logs: logs
+
+dataset:
+  n_expected: 88
+  group_codes: {A: AD, F: FTD, C: CN}      # participants.tsv "Group" -> label
+  group_order: [CN, FTD, AD]
+  n_per_group: {AD: 36, FTD: 23, CN: 29}
+
+# Channel names as stored in the .set files (old 10-20 names)
+channels: [Fp1, Fp2, F7, F3, Fz, F4, F8, T3, C3, Cz, C4, T4, T5, P3, Pz, P4, T6, O1, O2]
+rename_for_montage: {T3: T7, T4: T8, T5: P7, T6: P8}
+montage: standard_1020
+
+regions:
+  frontal: [Fp1, Fp2, F7, F3, Fz, F4, F8]
+  central: [C3, Cz, C4]
+  temporal: [T3, T4, T5, T6]
+  parietal: [P3, Pz, P4]
+  occipital: [O1, O2]
+  posterior: [P3, Pz, P4, O1, O2]
+
+fs: 500
+default_source: deriv      # deriv | own
+
+# --- Step 1: EDA ---
+eda:
+  flat_sd_uv: 0.5          # channel SD below this = flat channel
+  trace_sec: 10            # F1 window length
+  trace_start_sec: 60      # F1 window start
+  trace_spacing_uv: 250    # vertical offset between channels in F1 (raw)
+  trace_spacing_deriv_uv: 40 # same for derivatives
+  trace_clip_factor: 1.5   # F1 display only: clip at +-factor*spacing
+  spectrum_window_sec: 4   # F2b Welch window
+  spectrum_minutes: 5      # F2b: minutes of raw data used
+  n_spectra_per_group: 2   # F2b: random participants per group
+
+# --- Step 2: own preprocessing (raw data only) ---
+notch_hz: 50
+bandpass: [0.5, 45]
+filters:
+  fir_design: firwin       # zero-phase FIR (main)
+  iir_order: 4             # Butterworth order for the comparison filter (sosfiltfilt -> effective order 8)
+crop_start_sec: 10         # skip the first seconds of each recording
+crop_minutes: 5            # same duration for everybody
+epoch_sec: 4               # non-overlapping epochs
+reject_ptp_uv: 150         # peak-to-peak rejection threshold, microvolts
+min_valid_epoch_frac: 0.5  # participants below this are flagged ...
+relaxed_reject_factor: 2   # ... and get threshold x2; if still below min_valid_epoch_frac -> excluded (features NaN)
+
+# --- Step 3: spectra ---
+bands: {delta: [1, 4], theta: [4, 8], alpha: [8, 13], beta: [13, 30], gamma: [30, 45]}
+total_power_range: [1, 45]
+welch: {window_sec: 4, overlap: 0.5, window: hann}
+alpha_search: [6, 14]      # IAF search range (peak and centre of gravity)
+sef_percent: 95
+bootstrap_ci_n: 2000       # bootstrap draws for group-mean spectrum CIs (figures only)
+
+# --- Step 4: spectral parameterization ---
+specparam: {freq_range: [1, 40], peak_width_limits: [1, 8], max_n_peaks: 6,
+            min_peak_height: 0.1, aperiodic_mode: fixed, min_r2: 0.9}
+theta_search: [4, 8]       # theta peak (the selected alpha peak is excluded)
+
+# --- Step 5: time-frequency ---
+timefreq:
+  channel: O1
+  stft_window_sec: 4
+  stft_overlap: 0.5
+  cwt_freqs: [2, 30]       # inclusive range, 1 Hz step
+  cwt_freq_step: 1
+  cwt_cycles_divisor: 2    # n_cycles = freqs / divisor
+  cwt_segment_sec: 60      # length of the segment shown in F11
+  cwt_display_block_sec: 0.1  # F11 display: CWT power averaged in blocks of this length
+
+# --- Step 6: nonlinear ---
+sampen: {order: 2, r_factor: 0.2, n_epochs: 30, downsample_to: 250}
+permen: {orders: [3, 4, 5], delay: 1}
+spectral_entropy_range: [1, 45]
+dfa:
+  band: [8, 13]
+  min_win_sec: 1
+  max_win_sec: 30
+  n_windows: 20
+  overlap: 0.5
+
+# --- Step 7: statistics ---
+bootstrap_n: 5000
+alpha_level: 0.05
+primary_features: [theta_alpha_posterior, iaf_posterior, exponent_mean,
+                   alpha_pw_posterior, spectral_entropy_mean, sample_entropy_mean]
+pairs: [[AD, CN], [FTD, CN], [AD, FTD]]
+
+# --- Step 8: robustness grid ---
+robustness:
+  source: [deriv, own]
+  welch_window_sec: [2, 4, 8]
+  specparam_range: [[1, 40], [2, 30]]
+  aperiodic_mode: [fixed, knee]
+  channels: [posterior, all]
+  alpha_bounds: [fixed, individual]
+  individual_alpha_halfwidth: 2   # alpha = IAF +/- 2 Hz
+  individual_theta: [-6, -2]      # theta = [IAF-6, IAF-2] (Klimesch)
+  robust_fraction: 0.8
+  pairs: [[AD, CN], [FTD, CN]]
+  n_jobs: 6                       # parallel worker processes for the specparam grid
+
+# --- Step 9: sonification ---
+sonify:
+  channel: O1
+  segment_sec: 180         # 3 min of clean signal per participant
+  highpass_hz: 1
+  speedup: 40              # fs_out = fs * speedup = 20 kHz
+  fs_standard: 44100
+  target_rms: 0.1
+  fade_ms: 50
+  silence_sec: 1
+  a2_band: [4, 14]
+  b_fs: 8000
+  b_shift_hz: 300
+  b_segment_sec: 20
+  junction_xfade_sec: 0.25  # cross-fade where clean runs are joined (EEG time)
+  spectrogram_win_audio_sec: 0.1  # F16 spectrogram window (audio time; = 4 s of EEG)
+  enhanced:                 # demo variant for listening (NOT an analysis): purer, constant-loudness tone
+    band: [6, 13]           # narrow alpha band
+    speedup: 60             # 10 Hz -> 600 Hz
+    flatten_envelope: true  # cos(Hilbert phase): constant loudness, same instantaneous frequency
+    alternation_sec: 3      # audio seconds per item in the CN/AD alternation
+    n_alternations: 3
+    gap_sec: 0.4
+    peak_level: 0.9         # common gain so that the loudest sample is at 0.9 full scale
+
+# --- Exploratory (post hoc) checks, added after the main results were seen ---
+exploratory:
+  equivalence:
+    delta_margins: [0.33, 0.474]   # Cliff's delta bounds: medium, large (Romano et al. thresholds)
+    r_margin: 0.3                  # correlation bound: medium (Cohen)
+    alpha: 0.05                    # TOST level -> 90% CI
+  synthetic_ad:
+    n_per_scenario: 200
+    noise_sd: 0.05                 # log10 noise; close to the median fit error in our data (~0.045)
+    freq_max: 60
+    aperiodic_truths:
+      fixed: {mode: fixed, offset: 1.0, exponent: 1.2}
+      knee: {mode: knee, offset: 2.0, knee: 10.0, exponent: 1.8}
+    beta_peak: [18.0, 0.4, 6.0]    # (CF, PW, BW) common to CN-like spectra; not estimated in step 4
+  surrogate:
+    method: iaaft
+    n_iter: 20
+    permen_order: 4
